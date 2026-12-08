@@ -1,0 +1,36 @@
+BODEGAS POS — CONFIGURACIÓN DE APIS Y CLAVES
+=============================================
+
+Este repositorio no incluye claves reales. La app funciona sin internet con
+IndexedDB; las APIs son opcionales.
+
+1) ASISTENTE DE IA (opcional)
+   La clave se guarda cifrada en el servidor, nunca en el navegador.
+
+   a. Ejecuta:  python3 lan_server.py
+   b. Abre:     http://localhost:8787
+   c. Entra a:  Asistente → IA
+   d. Elige proveedor, modelo y pega tu clave.
+   e. Pulsa "Probar conexión" y luego "Guardar".
+
+   Proveedores incluidos: OpenAI, DeepSeek, Google Gemini, Groq, OpenRouter
+   o cualquier endpoint compatible con OpenAI.
+
+   Alternativa por variables de entorno (sin guardar la clave en disco):
+     BODEGAS_AI_PROVIDER=openai
+     BODEGAS_AI_MODEL=gpt-4o-mini
+     BODEGAS_AI_KEY=tu_clave
+     # Opcionales:
+     # BODEGAS_AI_BASE_URL=https://api.openai.com/v1
+     # BODEGAS_AI_SECRET=frase_para_cifrar
+     # BODEGAS_AI_KEY_FILE=/ruta/a/tu/clave_maestra
+
+2) SINCRONIZACIÓN EN LA NUBE (opcional)
+   - Aplica supabase/schema.sql en tu proyecto de Supabase.
+   - Configura la URL y la anon key desde la app (Ajustes → Sincronización).
+   - No escribas claves en el código ni en archivos versionados.
+
+3) ARCHIVOS QUE NUNCA DEBES SUBIR
+   .data/   .certs/   .env   *.pyc   __pycache__/   clones/
+
+Más detalles en README.md → "Conectar un asistente de IA".

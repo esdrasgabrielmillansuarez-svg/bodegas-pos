@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flujo de venta · Bodegas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #f8fafc; }
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .stage { width: 1920px; height: 1080px; overflow: hidden; background: #f8fafc; }
+    svg { display: block; width: 1920px; height: 1080px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="flujo-venta-title flujo-venta-desc">
+      <title id="flujo-venta-title">Flujo de venta de Bodegas</title>
+      <desc id="flujo-venta-desc">Recorrido desde la búsqueda del producto y el cobro con pagos mixtos o fiado hasta la venta registrada, el cierre de caja y la sincronización sin internet.</desc>
+
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#0f766e" />
+        </marker>
+        <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#d97706" />
+        </marker>
+        <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8" />
+        </marker>
+      </defs>
+
+      <!-- Fondo -->
+      <rect width="1920" height="1080" fill="#f8fafc" />
+      <rect x="0" y="0" width="1920" height="6" fill="#0f766e" />
+
+      <!-- Encabezado -->
+      <rect x="120" y="58" width="38" height="38" rx="9" fill="#0f766e" />
+      <text x="139" y="84" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800" fill="#ffffff">B</text>
+      <text x="170" y="84" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Bodegas</text>
+
+      <rect x="1540" y="58" width="260" height="38" rx="19" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <circle cx="1562" cy="77" r="5" fill="#10b981" />
+      <text x="1576" y="82" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Tasa BCV · 935,48</text>
+
+      <text x="120" y="132" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="2.5" fill="#0f766e">POS · INVENTARIO · FIADOS · OFFLINE-FIRST</text>
+      <text x="120" y="196" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5" fill="#0f172a">Flujo de venta</text>
+      <text x="120" y="234" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="400" fill="#475569">Del producto al cierre de caja, incluso sin internet.</text>
+      <rect x="120" y="252" width="72" height="4" rx="2" fill="#0f766e" />
+
+      <!-- Flujo -->
+      <!-- 1. Buscar producto -->
+      <rect x="330" y="270" width="340" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="500" y="298" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Buscar producto</text>
+      <text x="500" y="320" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#64748b">nombre, código o categoría</text>
+
+      <!-- 2. Decisión peso -->
+      <path d="M500 358 L690 410 L500 462 L310 410 Z" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+      <text x="500" y="405" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">¿Venta por peso?</text>
+      <text x="500" y="427" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b">kg / gramos</text>
+
+      <!-- 3. Capturar gramos -->
+      <rect x="860" y="378" width="300" height="64" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5" />
+      <text x="1010" y="406" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#115e59">Capturar gramos</text>
+      <text x="1010" y="428" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#0f766e">100 g · 250 g · 500 g · 1 kg</text>
+
+      <!-- 4. Carrito -->
+      <rect x="330" y="510" width="340" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="500" y="538" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Carrito y stock</text>
+      <text x="500" y="560" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b">editar cantidad · validar disponible</text>
+
+      <!-- 5. Cobrar -->
+      <rect x="310" y="610" width="380" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="500" y="638" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Cobrar</text>
+      <text x="500" y="660" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b">pagos mixtos en Bs y USD</text>
+
+      <!-- 6. Decisión pago -->
+      <path d="M500 698 L690 750 L500 802 L310 750 Z" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+      <text x="500" y="745" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">¿Pago completo?</text>
+      <text x="500" y="767" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b">efectivo + fiado</text>
+
+      <!-- 7. Fiar saldo -->
+      <rect x="860" y="718" width="300" height="64" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+      <text x="1010" y="746" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#92400e">Fiar saldo</text>
+      <text x="1010" y="768" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#b45309">cliente con cédula y límite</text>
+
+      <!-- 8. Venta registrada -->
+      <rect x="300" y="850" width="400" height="72" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="1.5" />
+      <circle cx="334" cy="886" r="14" fill="none" stroke="#99f6e4" stroke-width="2" />
+      <path d="M328 886 L332 890 L341 881" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="362" y="880" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800" fill="#ffffff">Venta registrada</text>
+      <text x="362" y="902" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#ccfbf1">stock por movimiento · recibo · cola offline</text>
+
+      <!-- 9. Cierre -->
+      <rect x="350" y="960" width="300" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="500" y="986" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Cierre y reportes</text>
+      <text x="500" y="1006" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">ventas · fiados · ganancia</text>
+
+      <!-- Flechas -->
+      <path d="M500 334 V356" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)" />
+      <path d="M690 410 H856" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)" />
+      <path d="M1010 442 V518 Q1010 542 986 542 H674" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)" />
+      <path d="M500 462 V508" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)" />
+      <path d="M500 574 V608" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)" />
+      <path d="M500 674 V696" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)" />
+      <path d="M690 750 H856" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" />
+      <path d="M1010 782 V862 Q1010 886 986 886 H704" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" />
+      <path d="M500 802 V848" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)" />
+      <path d="M500 922 V958" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow-muted)" />
+
+      <!-- Etiquetas de flechas -->
+      <rect x="760" y="392" width="30" height="18" rx="3" fill="#f8fafc" />
+      <text x="775" y="405" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1" fill="#0f766e">SÍ</text>
+
+      <rect x="512" y="472" width="30" height="18" rx="3" fill="#f8fafc" />
+      <text x="527" y="485" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1" fill="#64748b">NO</text>
+
+      <rect x="760" y="732" width="30" height="18" rx="3" fill="#f8fafc" />
+      <text x="775" y="745" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1" fill="#b45309">NO</text>
+
+      <rect x="512" y="814" width="30" height="18" rx="3" fill="#f8fafc" />
+      <text x="527" y="827" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1" fill="#0f766e">SÍ</text>
+
+      <!-- Panel lateral -->
+      <rect x="1240" y="270" width="560" height="690" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+      <text x="1268" y="316" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Lo que garantiza</text>
+      <text x="1268" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#64748b">Pensado para la operación diaria.</text>
+      <rect x="1268" y="360" width="504" height="1" fill="#e2e8f0" />
+
+      <!-- Garantía 1 -->
+      <rect x="1268" y="388" width="44" height="44" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+      <path d="M1282 402 L1290 398 L1298 402 L1298 414 L1290 418 L1282 414 Z" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M1282 402 L1290 406 L1298 402 M1290 406 V418" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" />
+      <text x="1328" y="406" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Stock confiable</text>
+      <text x="1328" y="430" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">Cada venta, merma o ajuste deja un movimiento.</text>
+      <text x="1328" y="451" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">El stock se calcula, nunca se sobrescribe.</text>
+
+      <!-- Garantía 2 -->
+      <rect x="1268" y="516" width="44" height="44" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+      <rect x="1280" y="528" width="20" height="14" rx="2.5" fill="none" stroke="#0f766e" stroke-width="1.6" />
+      <path d="M1280 533 H1300 M1284 541 H1292" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round" />
+      <text x="1328" y="534" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Cobra como sea</text>
+      <text x="1328" y="558" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">Pagos mixtos en bolívares y divisas, con vuelto</text>
+      <text x="1328" y="579" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">y fiado dentro del límite del cliente.</text>
+
+      <!-- Garantía 3 -->
+      <rect x="1268" y="644" width="44" height="44" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+      <ellipse cx="1290" cy="656" rx="10" ry="4" fill="none" stroke="#0f766e" stroke-width="1.6" />
+      <path d="M1280 656 V668 C1280 670 1284 672 1290 672 C1296 672 1300 670 1300 668 V656" fill="none" stroke="#0f766e" stroke-width="1.6" />
+      <path d="M1280 662 C1280 664 1284 666 1290 666 C1296 666 1300 664 1300 662" fill="none" stroke="#0f766e" stroke-width="1.6" />
+      <text x="1328" y="662" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Sigue vendiendo</text>
+      <text x="1328" y="686" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">Sin internet, la venta entra a una cola local</text>
+      <text x="1328" y="707" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">y se sincroniza al volver la red.</text>
+
+      <!-- Callout BCV -->
+      <rect x="1268" y="790" width="504" height="130" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+      <text x="1290" y="822" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800" fill="#115e59">Tasa BCV automática</text>
+      <text x="1290" y="846" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#0f766e">Precios en Bs o USD, cobrados a la tasa del día.</text>
+      <text x="1290" y="868" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#0f766e">Cierre de caja y reporte mensual de ganancias.</text>
+
+      <!-- Pie -->
+      <rect x="120" y="1030" width="1680" height="1" fill="#e2e8f0" />
+      <text x="120" y="1054" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Bodegas · MVP funcional</text>
+      <text x="1800" y="1054" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Tasa BCV automática · Precios en Bs o USD · Stock por movimientos</text>
+    </svg>
+  </div>
+</body>
+</html>

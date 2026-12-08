@@ -1,0 +1,11 @@
+{
+  "name": "Bodegas POS",
+  "short_name": "Bodegas",
+  "description": "Punto de venta e inventario offline-first para bodegas",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08060e",
+  "theme_color": "#08060e"
+}

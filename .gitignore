@@ -1,0 +1,19 @@
+# Certificado autofirmado generado por serve.py
+.certs/
+
+# Base y token del servidor LAN
+.data/
+
+# Variables de entorno y claves
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Referencia visual descartada (no forma parte de la app)
+clones/
+
+# Caché de Python
+__pycache__/
+*.pyc

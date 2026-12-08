@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capturas · Bodegas</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --brand: #0f766e;
+      --brand-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 400px at 115% -8%, #ccfbf1 0%, rgba(204, 251, 241, 0) 60%),
+        var(--bg);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(16px, 4vw, 48px);
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, .28);
+    }
+    h1 { margin: 0; font-size: clamp(18px, 2.2vw, 24px); letter-spacing: -.02em; }
+    header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .count {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: #115e59;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px clamp(16px, 4vw, 48px) 64px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--brand);
+    }
+    .section-head span { font-size: 12px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+    a.shot {
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 12px 28px rgba(15, 23, 42, .05);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    a.shot:hover {
+      transform: translateY(-3px);
+      border-color: #99f6e4;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, .10);
+    }
+    .thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #e8eef5;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%; height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .thumb.mobile img { object-fit: contain; background: #eef2f7; }
+    .meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+    }
+    .meta strong { display: block; font-size: 13.5px; }
+    .meta small { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; }
+    .meta code { font-size: 10.5px; color: #94a3b8; white-space: nowrap; }
+    footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 48px) 40px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    @media (max-width: 620px) {
+      header { flex-wrap: wrap; }
+      .count { margin-left: 52px; }
+      .thumb { aspect-ratio: 4 / 3; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">B</span>
+      <div>
+        <h1>Capturas de Bodegas</h1>
+        <p>Solo capturas · sin presentación</p>
+      </div>
+    </div>
+    <span class="count">17 capturas</span>
+  </header>
+
+  <main>
+    <div class="section-head">
+      <h2>Escritorio</h2>
+      <span>POS, inventario, ventas, facturación y reportes</span>
+    </div>
+    <div class="grid">
+      <a class="shot" href="01-pos-venta.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="01-pos-venta.png" alt="POS con venta en curso" loading="lazy" /></span>
+        <span class="meta"><span><strong>POS · Venta en curso</strong><small>Productos, peso, cliente y pagos mixtos.</small></span><code>01</code></span>
+      </a>
+      <a class="shot" href="02-productos-catalogo.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="02-productos-catalogo.png" alt="Catálogo de productos" loading="lazy" /></span>
+        <span class="meta"><span><strong>Inventario · Catálogo</strong><small>Inversión, costo, stock actual y alertas.</small></span><code>02</code></span>
+      </a>
+      <a class="shot" href="03-producto-formulario.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="03-producto-formulario.png" alt="Formulario de producto" loading="lazy" /></span>
+        <span class="meta"><span><strong>Inventario · Alta y edición</strong><small>Vista previa de costo, precio y margen.</small></span><code>03</code></span>
+      </a>
+      <a class="shot" href="04-recibo-venta.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="04-recibo-venta.png" alt="Recibo de venta" loading="lazy" /></span>
+        <span class="meta"><span><strong>Venta · Recibo registrado</strong><small>Detalle, totales en Bs y referencia USD.</small></span><code>04</code></span>
+      </a>
+      <a class="shot" href="05-reportes.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="05-reportes.png" alt="Reporte de ganancias" loading="lazy" /></span>
+        <span class="meta"><span><strong>Reportes · Ganancias por producto</strong><small>Ventas, costo, ganancia bruta y margen.</small></span><code>05</code></span>
+      </a>
+      <a class="shot" href="06-fiados.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="06-fiados.png" alt="Cuentas por cobrar" loading="lazy" /></span>
+        <span class="meta"><span><strong>Fiados · Cuentas por cobrar</strong><small>Saldos y abonos en Bs o divisas.</small></span><code>06</code></span>
+      </a>
+      <a class="shot" href="07-cierre-caja.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="07-cierre-caja.png" alt="Cierre de caja" loading="lazy" /></span>
+        <span class="meta"><span><strong>Cierre · Cierre del día</strong><small>Ventas por método, fiados y cuadre.</small></span><code>07</code></span>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <h2>Facturación</h2>
+      <span>Facturas, notas, configuración y contingencia</span>
+    </div>
+    <div class="grid">
+      <a class="shot" href="12-facturacion.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="12-facturacion.png" alt="Módulo de facturación" loading="lazy" /></span>
+        <span class="meta"><span><strong>Facturación · Facturas y trazabilidad</strong><small>Facturado, IVA, exento (E) e integridad.</small></span><code>12</code></span>
+      </a>
+      <a class="shot" href="13-factura-documento.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="13-factura-documento.png" alt="Documento de factura" loading="lazy" /></span>
+        <span class="meta"><span><strong>Factura · Documento</strong><small>Emisor, receptor, base, IVA y total.</small></span><code>13</code></span>
+      </a>
+      <a class="shot" href="13b-factura-impresa.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="13b-factura-impresa.png" alt="Factura impresa" loading="lazy" /></span>
+        <span class="meta"><span><strong>Factura · Impresa</strong><small>Documento listo para imprimir o guardar en PDF.</small></span><code>13b</code></span>
+      </a>
+      <a class="shot" href="14-notas.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="14-notas.png" alt="Notas de crédito y débito" loading="lazy" /></span>
+        <span class="meta"><span><strong>Notas · Correcciones sin borrar</strong><small>Crédito y débito con numeración propia.</small></span><code>14</code></span>
+      </a>
+      <a class="shot" href="15-configuracion-fiscal.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="15-configuracion-fiscal.png" alt="Configuración fiscal" loading="lazy" /></span>
+        <span class="meta"><span><strong>Configuración · Datos fiscales</strong><small>Razón social, RIF, IVA, serie y contingencia.</small></span><code>15</code></span>
+      </a>
+      <a class="shot" href="16-factura-contingencia.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="16-factura-contingencia.png" alt="Factura de contingencia" loading="lazy" /></span>
+        <span class="meta"><span><strong>Contingencia · Talonario físico</strong><small>Serie y consecutivo propios del talonario.</small></span><code>16</code></span>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <h2>Móvil y asistente</h2>
+      <span>La misma caja, adaptada al teléfono</span>
+    </div>
+    <div class="grid">
+      <a class="shot" href="08-movil-pos.png" target="_blank" rel="noopener">
+        <span class="thumb mobile"><img src="08-movil-pos.png" alt="POS en móvil" loading="lazy" /></span>
+        <span class="meta"><span><strong>Móvil · POS</strong><small>Tarjetas a dos columnas.</small></span><code>08</code></span>
+      </a>
+      <a class="shot" href="09-movil-menu.png" target="_blank" rel="noopener">
+        <span class="thumb mobile"><img src="09-movil-menu.png" alt="Menú en móvil" loading="lazy" /></span>
+        <span class="meta"><span><strong>Móvil · Menú</strong><small>Accesos en un toque.</small></span><code>09</code></span>
+      </a>
+      <a class="shot" href="10-movil-carrito.png" target="_blank" rel="noopener">
+        <span class="thumb mobile"><img src="10-movil-carrito.png" alt="Carrito en móvil" loading="lazy" /></span>
+        <span class="meta"><span><strong>Móvil · Carrito</strong><small>Total y saldo pendiente.</small></span><code>10</code></span>
+      </a>
+      <a class="shot" href="11-asistente.png" target="_blank" rel="noopener">
+        <span class="thumb"><img src="11-asistente.png" alt="Asistente local" loading="lazy" /></span>
+        <span class="meta"><span><strong>Asistente · Preguntas en lenguaje natural</strong><small>Stock, ventas, fiados y ganancias sin internet.</small></span><code>11</code></span>
+      </a>
+    </div>
+  </main>
+
+  <footer>Bodegas · capturas de la interfaz actual · clic en cualquier imagen para verla completa.</footer>
+</body>
+</html>
